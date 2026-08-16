@@ -1,0 +1,755 @@
+/* General / Reset */ 
+ 
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+} 
+ 
+html { 
+    scroll-behavior: smooth; 
+} 
+ 
+body { 
+    font-family: Arial, Helvetica, sans-serif; 
+    line-height: 26px; 
+    background-color: #f5f9fc; 
+    color: #243447; 
+} 
+ 
+img { 
+    max-width: 100%; 
+    display: block; 
+} 
+ 
+a { 
+    text-decoration: none; 
+} 
+ 
+ 
+/* Header & Navigation */ 
+ 
+header { 
+    background-color: #ffffff; 
+    border-bottom: 2px solid #dceaf5; 
+    padding: 18px 60px; 
+    position: sticky; 
+    top: 0; 
+    z-index: 1000; 
+} 
+ 
+.header-container { 
+    max-width: 1200px; 
+    margin: 0 auto; 
+ 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    gap: 30px; 
+} 
+ 
+.logo { 
+    color: #236b9c; 
+    font-size: 24px; 
+    font-weight: 700; 
+    white-space: nowrap; 
+} 
+ 
+nav ul { 
+    list-style: none; 
+ 
+    display: flex; 
+    align-items: center; 
+    gap: 28px; 
+} 
+ 
+nav a { 
+    color: #34495e; 
+    font-weight: 600; 
+ 
+    position: relative; 
+    padding-bottom: 8px; 
+ 
+    transition: color 0.25s ease; 
+} 
+ 
+nav a:hover { 
+    color: #2384bd; 
+} 
+ 
+/* Active Navigation */ 
+ 
+nav a::after { 
+    content: ""; 
+ 
+    position: absolute; 
+    left: 50%; 
+    bottom: 0; 
+ 
+    width: 0; 
+    height: 2px; 
+ 
+    background-color: #2384bd; 
+    border-radius: 2px; 
+ 
+    transform: translateX(-50%); 
+ 
+    transition: width 0.3s ease; 
+} 
+ 
+nav a.active { 
+    color: #2384bd; 
+} 
+ 
+nav a.active::after { 
+    width: 100%; 
+} 
+ 
+ 
+/* Main Content */ 
+ 
+main { 
+    min-height: 700px; 
+ 
+    animation: mainAppear 0.35s ease; 
+} 
+ 
+@keyframes mainAppear { 
+ 
+    from { 
+        opacity: 0; 
+        transform: translateY(8px); 
+    } 
+ 
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    } 
+ 
+} 
+ 
+ 
+/* General Section Styling */ 
+ 
+section { 
+    width: 90%; 
+    max-width: 1200px; 
+    margin: 0 auto; 
+} 
+ 
+ 
+/* Home Page - Hero */ 
+ 
+.tagline { 
+    max-width: none; 
+    width: 100%; 
+    min-height: 480px; 
+ 
+    padding: 90px 80px; 
+ 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+ 
+    text-align: center; 
+ 
+    background: linear-gradient( 
+        135deg, 
+        #eaf6ff, 
+        #ffffff 
+    ); 
+} 
+ 
+.tagline h2 { 
+    color: #236b9c; 
+    font-size: 56px; 
+    margin-bottom: 8px; 
+} 
+ 
+.tagline h3 { 
+    color: #2d8ac2; 
+    font-size: 27px; 
+    margin-bottom: 15px; 
+} 
+ 
+.tagline p { 
+    max-width: 650px; 
+    font-size: 17px; 
+    color: #526575; 
+    margin-bottom: 28px; 
+    text-align: center; 
+} 
+ 
+ 
+/* Buttons */ 
+ 
+.btn { 
+    display: inline-block; 
+ 
+    padding: 12px 25px; 
+ 
+    background-color: #2384bd; 
+    color: #ffffff; 
+ 
+    border-radius: 8px; 
+ 
+    font-weight: 600; 
+ 
+    transition: 0.3s ease; 
+} 
+ 
+.btn:hover { 
+    background-color: #1c6d9d; 
+    transform: translateY(-2px); 
+} 
+ 
+ 
+/* General Section Styling */ 
+ 
+.sect-1, 
+.sect-2, 
+.sect-3, 
+.sect-4, 
+.sect-5, 
+.sect-6, 
+.sect-pledge { 
+    padding: 70px 60px; 
+} 
+ 
+.sect-1 { 
+    display: flex; 
+    align-items: center; 
+    gap: 50px; 
+} 
+ 
+.sect-1 > * { 
+    flex: 1; 
+} 
+ 
+.sect-2, 
+.sect-3, 
+.sect-4, 
+.sect-5, 
+.sect-6, 
+.sect-pledge { 
+    text-align: center; 
+} 
+ 
+.sect-1:nth-of-type(even) { 
+    background-color: #ffffff; 
+} 
+ 
+ 
+/* Text Content */ 
+ 
+.about-text h3, 
+.sect-2 h3, 
+.sect-3 h3, 
+.sect-4 h3, 
+.sect-5 h3, 
+.sect-6 h3, 
+.sect-pledge h3 { 
+    color: #236b9c; 
+    font-size: 27px; 
+    margin-bottom: 20px; 
+} 
+ 
+.about-text p { 
+    color: #526575; 
+    font-size: 16px; 
+    text-align: justify; 
+} 
+ 
+ 
+/* Images */ 
+ 
+.about-image img { 
+    width: 100%; 
+    max-height: 350px; 
+    object-fit: cover; 
+    border-radius: 15px; 
+    box-shadow: 0 8px 25px rgba(35, 107, 156, 0.12); 
+} 
+ 
+ 
+/* Cards */ 
+ 
+.cards-container { 
+    display: grid; 
+ 
+    grid-template-columns: repeat(2, 1fr); 
+ 
+    gap: 25px; 
+ 
+    margin-top: 30px; 
+} 
+ 
+.card { 
+    background-color: #ffffff; 
+ 
+    padding: 25px; 
+ 
+    border-radius: 14px; 
+ 
+    border: 1px solid #dceaf5; 
+ 
+    box-shadow: 0 5px 18px rgba(35, 107, 156, 0.08); 
+ 
+    text-align: left; 
+ 
+    transition: 0.3s ease; 
+} 
+ 
+.card:hover { 
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 25px rgba(35, 107, 156, 0.14); 
+} 
+ 
+.card h4 { 
+    color: #236b9c; 
+    font-size: 19px; 
+    margin: 15px 0 10px; 
+    text-align: center; 
+} 
+ 
+.card p { 
+    color: #526575; 
+    text-align: justify; 
+} 
+ 
+.bullying-types-imgs { 
+    width: 100%; 
+    height: 190px; 
+ 
+    object-fit: cover; 
+ 
+    border-radius: 10px; 
+} 
+ 
+ 
+/* Types of Bullying */ 
+ 
+#types .cards-container { 
+    grid-template-columns: repeat(3, 1fr); 
+} 
+ 
+ 
+/* Effects of Bullying */ 
+ 
+.sect-2 .cards-container { 
+    grid-template-columns: repeat(2, 1fr); 
+} 
+ 
+ 
+/* Page Banner */ 
+ 
+.page-banner { 
+    max-width: none; 
+    width: 100%; 
+ 
+    padding: 70px 80px; 
+ 
+    text-align: center; 
+ 
+    background: linear-gradient( 
+        135deg, 
+        #eaf6ff, 
+        #ffffff 
+    ); 
+} 
+ 
+.page-banner h2 { 
+    color: #236b9c; 
+    font-size: 43px; 
+    margin-bottom: 12px; 
+} 
+ 
+.page-banner p { 
+    max-width: 700px; 
+    margin: 0 auto; 
+ 
+    color: #526575; 
+    text-align: center; 
+} 
+ 
+ 
+/* Information Lists */ 
+ 
+.info-list { 
+    max-width: 850px; 
+ 
+    margin: 20px auto 0; 
+ 
+    padding: 25px 40px; 
+ 
+    background-color: #ffffff; 
+ 
+    border-left: 5px solid #2384bd; 
+ 
+    border-radius: 10px; 
+ 
+    text-align: left; 
+ 
+    box-shadow: 0 5px 18px rgba(35, 107, 156, 0.08); 
+} 
+ 
+.info-list li { 
+    margin-bottom: 12px; 
+    color: #526575; 
+} 
+ 
+.info-list li:last-child { 
+    margin-bottom: 0; 
+} 
+ 
+.note { 
+    max-width: 800px; 
+    margin: 25px auto 0; 
+ 
+    padding: 15px 20px; 
+ 
+    background-color: #eaf6ff; 
+ 
+    border-radius: 8px; 
+ 
+    color: #236b9c; 
+} 
+ 
+ 
+/* Prevention Section */ 
+ 
+.sect-5 .cards-container { 
+    grid-template-columns: repeat(3, 1fr); 
+} 
+ 
+.sect-5 .card ul { 
+    padding-left: 20px; 
+} 
+ 
+.sect-5 .card li { 
+    margin-bottom: 8px; 
+    color: #526575; 
+} 
+ 
+ 
+/* Anti-Bullying Act Section */ 
+ 
+.sect-6 { 
+    background-color: #ffffff; 
+} 
+ 
+.sect-6 p { 
+    max-width: 850px; 
+    margin: 0 auto 25px; 
+ 
+    color: #526575; 
+    text-align: justify; 
+} 
+ 
+ 
+/* Pledge Wall */ 
+ 
+.sect-pledge { 
+    max-width: 900px; 
+} 
+ 
+.pledge-text { 
+    max-width: 750px; 
+ 
+    margin: 0 auto 35px; 
+ 
+    padding: 25px; 
+ 
+    background-color: #ffffff; 
+ 
+    border-radius: 12px; 
+ 
+    border: 1px solid #dceaf5; 
+ 
+    color: #526575; 
+ 
+    font-style: italic; 
+    text-align: center; 
+} 
+ 
+.sect-pledge h4 { 
+    color: #236b9c; 
+    font-size: 19px; 
+    margin: 20px 0 10px; 
+} 
+ 
+.pledge-input { 
+    width: 500px; 
+    max-width: 100%; 
+ 
+    padding: 13px 16px; 
+ 
+    border: 2px solid #c9deec; 
+    border-radius: 8px; 
+ 
+    font-size: 16px; 
+ 
+    outline: none; 
+ 
+    transition: 0.3s ease; 
+} 
+ 
+.pledge-input:focus { 
+    border-color: #2384bd; 
+    box-shadow: 0 0 0 3px rgba(35, 132, 189, 0.12); 
+} 
+ 
+.button-group { 
+    display: flex; 
+    justify-content: center; 
+    gap: 12px; 
+ 
+    margin: 18px 0 35px; 
+} 
+ 
+.pledge-btn { 
+    border: none; 
+ 
+    padding: 11px 22px; 
+ 
+    background-color: #2384bd; 
+    color: #ffffff; 
+ 
+    border-radius: 8px; 
+ 
+    cursor: pointer; 
+ 
+    font-size: 15px; 
+    font-weight: 600; 
+ 
+    transition: 0.3s ease; 
+} 
+ 
+.pledge-btn:hover { 
+    background-color: #1c6d9d; 
+    transform: translateY(-2px); 
+} 
+ 
+#pledgeList { 
+    max-width: 600px; 
+ 
+    margin: 15px auto 0; 
+ 
+    padding: 0; 
+ 
+    list-style: none; 
+} 
+ 
+#pledgeList li { 
+    background-color: #ffffff; 
+ 
+    padding: 12px 18px; 
+ 
+    margin-bottom: 10px; 
+ 
+    border-radius: 8px; 
+ 
+    border: 1px solid #dceaf5; 
+ 
+    color: #34495e; 
+ 
+    box-shadow: 0 3px 10px rgba(35, 107, 156, 0.06); 
+} 
+ 
+ 
+/* Footer */ 
+ 
+footer { 
+    margin-top: 40px; 
+ 
+    padding: 35px 60px; 
+ 
+    text-align: center; 
+ 
+    background-color: #236b9c; 
+ 
+    color: #ffffff; 
+} 
+ 
+footer h4 { 
+    font-size: 19px; 
+    margin-bottom: 8px; 
+} 
+ 
+footer p { 
+    max-width: 650px; 
+ 
+    margin: 5px auto; 
+ 
+    font-size: 14px; 
+} 
+ 
+ 
+/* Responsive Design - Tablets */ 
+ 
+@media (max-width: 900px) { 
+ 
+    .header-container { 
+        flex-direction: column; 
+        gap: 15px; 
+    } 
+ 
+    #types .cards-container { 
+        grid-template-columns: repeat(3, 1fr); 
+    } 
+ 
+    .sect-2 .cards-container { 
+        grid-template-columns: repeat(2, 1fr); 
+    } 
+ 
+    .sect-5 .cards-container { 
+        grid-template-columns: repeat(3, 1fr); 
+    } 
+ 
+    .sect-1 { 
+        gap: 30px; 
+    } 
+ 
+} 
+ 
+ 
+/* Responsive Design - Mobile */ 
+ 
+@media (max-width: 600px) { 
+ 
+    header { 
+        padding: 15px 25px; 
+    } 
+ 
+    .header-container { 
+        align-items: center; 
+    } 
+ 
+    .logo { 
+        font-size: 20px; 
+    } 
+ 
+    nav ul { 
+        gap: 12px; 
+        flex-wrap: wrap; 
+        justify-content: center; 
+    } 
+ 
+    nav a { 
+        font-size: 14px; 
+        padding-bottom: 6px; 
+    } 
+ 
+    nav a.active::after { 
+        height: 2px; 
+    } 
+ 
+ 
+    /* Hero */ 
+ 
+    .tagline { 
+        min-height: 400px; 
+        padding: 65px 25px; 
+    } 
+ 
+    .tagline h2 { 
+        font-size: 32px; 
+    } 
+ 
+    .tagline h3 { 
+        font-size: 20px; 
+    } 
+ 
+    .tagline p { 
+        font-size: 15px; 
+    } 
+ 
+ 
+    /* Sections */ 
+ 
+    .sect-1, 
+    .sect-2, 
+    .sect-3, 
+    .sect-4, 
+    .sect-5, 
+    .sect-6, 
+    .sect-pledge { 
+        padding: 50px 25px; 
+    } 
+ 
+    .sect-1 { 
+        flex-direction: column; 
+    } 
+ 
+    .sect-1 > * { 
+        width: 100%; 
+    } 
+ 
+ 
+    /* Cards */ 
+ 
+    .cards-container { 
+        grid-template-columns: 1fr; 
+        gap: 20px; 
+    } 
+ 
+    #types .cards-container { 
+        grid-template-columns: 1fr; 
+    } 
+ 
+    .sect-2 .cards-container { 
+        grid-template-columns: 1fr; 
+    } 
+ 
+    .sect-5 .cards-container { 
+        grid-template-columns: 1fr; 
+    } 
+ 
+    .card { 
+        padding: 20px; 
+    } 
+
+    .sect-3 .card p {
+    text-align: center;
+}
+ 
+ 
+    /* Banner */ 
+ 
+    .page-banner { 
+        padding: 55px 25px; 
+    } 
+ 
+ 
+    /* Lists */ 
+ 
+    .info-list { 
+        padding: 20px 25px; 
+    } 
+ 
+ 
+    /* Pledge */ 
+ 
+    .button-group { 
+        flex-direction: column; 
+        align-items: center; 
+    } 
+ 
+    .pledge-btn { 
+        width: 250px; 
+        max-width: 100%; 
+    } 
+ 
+    .pledge-input { 
+        width: 100%; 
+    } 
+ 
+ 
+    /* Footer */ 
+ 
+    footer { 
+        padding: 30px 25px; 
+    } 
+ 
+}
